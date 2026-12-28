@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos do Menina Cidadã</title>
+<meta name="claude:search" content="Painel financeiro de 2026 de um coletivo, em abas: resumo da semana, lançamento de entradas e saídas, movimentações com gráficos mensais, detalhamento por área e por conta numerada, e um acompanhamento de matérias com metas de horas. Mostra só datas, valores, áreas, categorias e contas 1, 2 e 3, sem nomes. Parecido com um controle de caixa ou planilha de tesouraria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#121619,#eef3f4);--mute:light-dark(#5a6670,#9fb0b8);--line:light-dark(#e3e8eb,#26323a);--card:light-dark(#f6f9fa,#172026);--tq:#64E6F0;--or:#FF6D01;--ye:#FBBC04;--tqd:light-dark(#0a8f99,#64E6F0);--ord:light-dark(#c24f00,#ff8a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px}h3{font-size:20px;margin-bottom:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,32px)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:end;white-space:nowrap}
+.mute{color:var(--mute);font-size:14px}.e{color:var(--tqd)}.s{color:var(--ord)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--tq);color:#121619;padding:22px 0 0}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:4px 0 14px;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0}
+nav a{flex:none;scroll-snap-align:start;color:#121619;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+#stat{font-size:13px;margin:0 0 6px}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.brand img{height:72px;width:auto}
+@media(max-width:600px){.brand{gap:8px}.brand img{height:56px}}
+</style>
+<header>
+<div class="wrap">
+<div class="brand"><img src="logo.png" alt="Logo do Coletivo Menina Cidadã" width="440" height="237"><h1>Recursos do Menina Cidadã</h1></div>
+<p>Painel financeiro de acesso e uso da Presidência, com controle da Tesouraria e acompanhamento do Conselho Fiscal. Reúne as entradas e saídas de 2026 e o que for lançado daqui em diante, mostrando só área, categoria e conta (1, 2 ou 3), sem nomes nem dados bancários.</p>
+<p id="stat" class="mute" style="color:#22343a">Conectando…</p>
+<nav id="tabs">
+<a href="#inicio">Início</a><a href="#movimentacoes">Movimentações</a><a href="#areas">Áreas</a><a href="#contas">Contas</a><a href="#estudos">Estudos</a><a href="#lancar">Lançar</a>
+</nav>
+</div>
+</header>
+
+<style>
+main.wrap{padding-top:44px;padding-bottom:48px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.fig{background:var(--card);border-radius:14px;padding:14px 16px}
+.fig b{display:block;font:800 clamp(20px,5vw,32px)/1.1 "Baloo 2",Inter,sans-serif;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:28px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--or)}
+.bar i.e{background:var(--tqd)}
+.mrow{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}.mrow .mute{font-size:12px}
+.mrow div i{display:block;height:10px;border-radius:5px;margin:2px 0}
+.leg{display:flex;gap:16px;font-size:14px;margin:6px 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ye)}
+form .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{display:block;font-size:14px;font-weight:600}
+.seg{display:flex;gap:6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pri{background:var(--or);color:#121619;border:0;font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-bottom:16px}
+.del{min-height:36px;padding:0 10px;font-size:14px}
+@media(max-width:600px){#kFig{grid-template-columns:minmax(0,1fr)}main.wrap{padding-top:36px;padding-bottom:40px}.two{gap:32px;margin-top:24px}.bar{grid-template-columns:minmax(0,1fr) auto;row-gap:3px;font-size:12px}.bar i{grid-column:1/-1;grid-row:2;height:10px}.leg{font-size:12px}.mrow{font-size:12px}.mrow .mute{font-size:11.5px}.fig{padding:12px}.fig span{font-size:13px}h3{font-size:18px}}
+.note{border-inline-start:4px solid var(--ye);padding:8px 12px;background:var(--card);border-radius:6px;font-size:14px;margin:12px 0}
+</style>
+<main class="wrap">
+
+<section data-v="inicio">
+<h2>Resumo geral de 2026</h2>
+<div class="grid" id="anoFig"></div>
+<div class="two">
+<div>
+<h3>Mês a mês</h3>
+<div class="leg"><span><i style="background:var(--tqd)"></i>Entrou</span><span><i style="background:var(--or)"></i>Saiu</span></div>
+<div id="iniMes" class="bars"></div>
+</div>
+<div>
+<h3>Para onde foi o dinheiro</h3>
+<div id="iniCat" class="bars"></div>
+</div>
+</div>
+</section>
+
+<section data-v="lancar">
+<h2>Lançar movimentação</h2>
+<form id="f">
+<div class="seg" role="group" aria-label="Tipo"><button type="button" id="tE" aria-pressed="true">Entrada</button><button type="button" id="tS" aria-pressed="false">Saída</button></div>
+<div class="grid" style="margin-top:12px">
+<label>Data<input type="date" id="fD" required></label>
+<label>Valor (R$)<input type="number" id="fV" step="0.01" min="0.01" inputmode="decimal" required></label>
+<label>Área<select id="fA"></select></label>
+<label>Categoria<select id="fC"></select></label>
+<label>Conta<select id="fK"><option value="1">Conta 1</option><option value="2">Conta 2</option><option value="3">Conta 3</option></select></label>
+</div>
+<div class="grid" style="margin-top:8px">
+<label>Nova área (opcional)<input id="fNA" placeholder="Use só se não estiver na lista"></label>
+<label>Nova categoria (opcional)<input id="fNC" placeholder="Use só se não estiver na lista"></label>
+</div>
+<p class="note">Não há campo de descrição de propósito: não escreva nomes de pessoas nem dados bancários nas áreas e categorias novas.</p>
+<button class="pri" type="submit">Salvar lançamento</button> <span id="fMsg" class="mute" role="status"></span>
+</form>
+<h3 style="margin-top:28px">Lançados por aqui</h3>
+<div class="scroll"><table class="stack" id="novos"></table></div>
+</section>
+
+<section data-v="movimentacoes">
+<h2>Movimentações</h2>
+<div class="filters">
+<select id="mT" aria-label="Tipo"><option value="">Entradas e saídas</option><option value="e">Só entradas</option><option value="s">Só saídas</option></select>
+<select id="mA" aria-label="Área"></select>
+<select id="mC" aria-label="Categoria"></select>
+<select id="mK" aria-label="Conta"><option value="">Todas as contas</option><option value="1">Conta 1</option><option value="2">Conta 2</option><option value="3">Conta 3</option></select>
+</div>
+<div class="grid" id="mFig"></div>
+<div class="two">
+<div>
+<h3>Mês a mês</h3>
+<div class="leg"><span><i style="background:var(--tqd)"></i>Entrou</span><span><i style="background:var(--or)"></i>Saiu</span></div>
+<div id="mMes" class="bars"></div>
+</div>
+<div>
+<h3>Por categoria</h3>
+<div id="mCat" class="bars"></div>
+</div>
+</div>
+<h3 style="margin-top:28px">Lista</h3>
+<div class="scroll"><table class="stack" id="mTab"></table></div>
+</section>
+
+<section data-v="areas">
+<h2>Por área</h2>
+<div class="scroll"><table id="aTab"></table></div>
+<div style="margin-top:20px;max-width:420px"><label>Ver detalhes da área<select id="aSel"></select></label></div>
+<div class="grid" id="aFig" style="margin-top:16px"></div>
+<div class="two">
+<div><h3>Para onde foi o dinheiro</h3><div id="aSai" class="bars"></div></div>
+<div><h3>De onde veio</h3><div id="aEnt" class="bars"></div></div>
+</div>
+</section>
+
+<section data-v="contas">
+<h2>Por conta</h2>
+<p class="mute">As contas aparecem só pelo número. O saldo nos registros é entradas menos saídas das áreas que cada conta guarda.</p>
+<div class="grid" id="kFig"></div>
+<p class="note" id="kNota"></p>
+<div class="two" id="kCat"></div>
+</section>
+
+<section data-v="estudos">
+<h2>Matérias e metas de horas</h2>
+<p class="mute" id="eAviso">Suas matérias e horas ficam só para você.</p>
+<div class="two" style="margin-top:8px">
+<form id="fm">
+<h3>Nova matéria</h3>
+<div class="grid">
+<label>Matéria<input id="mNome" required></label>
+<label>Meta (horas por semana)<input type="number" id="mMeta" min="0.5" step="0.5" inputmode="decimal" required></label>
+</div>
+<button class="pri" type="submit" style="margin-top:10px">Adicionar matéria</button>
+</form>
+<form id="fh">
+<h3>Registrar horas</h3>
+<div class="grid">
+<label>Matéria<select id="hM" required></select></label>
+<label>Data<input type="date" id="hD" required></label>
+<label>Horas<input type="number" id="hH" min="0.25" step="0.25" inputmode="decimal" required></label>
+</div>
+<button class="pri" type="submit" style="margin-top:10px">Registrar</button> <span id="hMsg" class="mute" role="status"></span>
+</form>
+</div>
+<h3 style="margin-top:28px" id="eSemTit">Esta semana</h3>
+<div id="eProg" class="bars"></div>
+<h3 style="margin-top:28px">Horas registradas nesta semana</h3>
+<div class="scroll"><table class="stack" id="eTab"></table></div>
+</section>
+
+</main>
+<footer style="border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mute)"><div class="wrap">Desenvolvida por Júlia Leite · Coletivo Menina Cidadã</div></footer>
+<script type="application/json" id="base">[["e","2026-03-03","Projeto 1 – fase 1","Diárias",2000,1],["e","2026-03-03","Projeto 1 – fase 1","Diárias",3150,1],["e","2026-03-03","Projeto 1 – fase 1","Diárias",1150,1],["e","2026-03-18","Projeto 1 – fase 1","Repasses e parcelas",14444.5,1],["e","2026-03-20","Projeto 1 – fase 1","Repasses e parcelas",14444.5,1],["e","2026-03-30","Projeto 1 – fase 1","Diárias",700,1],["e","2026-03-30","Projeto 1 – fase 1","Diárias",700,1],["e","2026-03-31","Projeto 1 – fase 1","Repasses e parcelas",14444.5,1],["e","2026-04-20","Projeto 1 – fase 1","Repasses e parcelas",14444.5,1],["e","2026-03-12","Projeto 1 – fase 1","Reembolsos",338.37,1],["e","2026-03-12","Projeto 1 – fase 1","Reembolsos",776.21,1],["e","2026-03-20","Projeto 1 – fase 1","Reembolsos",804.29,1],["e","2026-03-23","Projeto 1 – fase 1","Reembolsos",807.88,1],["e","2026-03-30","Projeto 1 – fase 1","Reembolsos",562.27,1],["e","2026-04-17","Projeto 1 – fase 1","Reembolsos",718.69,1],["e","","Projeto 1 – fase 2","Repasses e parcelas",59500,3],["e","2026-05-13","Retratos das Enchentes","Repasses e parcelas",15000,2],["e","2026-06-06","Retratos das Enchentes","Reembolsos",2400,2],["e","2026-11-13","Retratos das Enchentes","Repasses e parcelas",15000,2],["e","2026-12-07","UNICEF direto","Repasses e parcelas",6000,3],["e","2026-11-20","Festival 20/11","Vendas e ingressos",234,1],["e","2026-05-21","Projeto 1 – fase 1","Devoluções e sobras",248.9,1],["e","","Projeto 1 – fase 2","Reembolsos",302.2,3],["e","2026-10-23","NUCAs em Rede (PI)","Reembolsos",1243,3],["e","2026-09-23","NUCAs em Rede (PI)","Reembolsos",260.7,3],["e","2026-09-23","NUCAs em Rede (PI)","Reembolsos",479.29,3],["e","","Projeto 1 – fase 2","Reembolsos",319.4,3],["e","2026-12-23","NUCAs em Rede (PI)","Repasses e parcelas",5000,3],["e","2026-12-24","Projeto 1 – fase 1","Repasses e parcelas",200,1],["e","2026-11-25","Projeto 1 – fase 1","Devoluções e sobras",571.9,1],["e","2026-11-06","Projeto 1 – fase 1","Devoluções e sobras",263.63,1],["e","2026-11-23","Caixa do Coletivo","Trabalhos e serviços",900,1],["e","2026-09-21","Caixa do Coletivo","Trabalhos e serviços",100,1],["e","2026-03-14","Projeto 1 – fase 1","Devoluções e sobras",56.4,1],["e","2026-10-01","Caixa do Coletivo","Devoluções e sobras",17,1],["e","2026-11-29","Projeto 1 – fase 1","Devoluções e sobras",30,1],["e","2026-09-01","Projeto 1 – fase 1","Devoluções e sobras",539.08,1],["e","2026-05-11","Projeto 1 – fase 1","Devoluções e sobras",36,1],["e","2026-11-26","Caixa do Coletivo","Outras entradas",31.42,1],["e","2026-05-17","Retratos das Enchentes","Vendas e ingressos",40,2],["e","2026-12-24","Caixa do Coletivo","Rendimentos",650.7,1],["s","","Projeto 1 – fase 1","Recursos humanos",39700,1],["s","","Projeto 1 – fase 1","Material",6901.73,1],["s","","Projeto 1 – fase 1","Evento",6310.35,1],["s","","Projeto 1 – fase 1","Deslocamento e transporte",5394.84,1],["s","","Projeto 1 – fase 1","Alimentação",2698.86,1],["s","","Projeto 1 – fase 1","Hospedagem",2422.5,1],["s","","Projeto 1 – fase 1","Outros gastos",703.9,1],["s","2026-05-02","Projeto 1 – fase 2","Administrativo",11,3],["s","2026-05-20","Projeto 1 – fase 2","Formação",100,3],["s","2026-06-06","Projeto 1 – fase 2","Alimentação",191.07,3],["s","2026-06-13","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-06-13","Projeto 1 – fase 2","Recursos humanos",4200,3],["s","2026-06-13","Projeto 1 – fase 2","Recursos humanos",1800,3],["s","2026-06-22","Projeto 1 – fase 2","Deslocamento e transporte",150.99,3],["s","2026-06-22","Projeto 1 – fase 2","Deslocamento e transporte",150.99,3],["s","2026-06-24","Projeto 1 – fase 2","Administrativo",1200,3],["s","2026-06-27","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-06-29","Projeto 1 – fase 2","Administrativo",89.35,3],["s","2026-06-29","Projeto 1 – fase 2","Administrativo",40.75,3],["s","2026-06-29","Projeto 1 – fase 2","Deslocamento e transporte",350,3],["s","2026-06-30","Projeto 1 – fase 2","Deslocamento e transporte",245.45,3],["s","2026-06-30","Projeto 1 – fase 2","Deslocamento e transporte",16,3],["s","2026-07-10","Projeto 1 – fase 2","Recursos humanos",1800,3],["s","2026-07-10","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-07-10","Projeto 1 – fase 2","Recursos humanos",4200,3],["s","2026-07-10","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-07-31","Projeto 1 – fase 2","Recursos humanos",1800,3],["s","2026-07-31","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-07-31","Projeto 1 – fase 2","Recursos humanos",4200,3],["s","2026-07-31","Projeto 1 – fase 2","Recursos humanos",3000,3],["s","2026-09-13","Projeto 1 – fase 2","Deslocamento e transporte",20.94,3],["s","2026-09-13","Projeto 1 – fase 2","Deslocamento e transporte",1225,3],["s","2026-09-13","Projeto 1 – fase 2","Deslocamento e transporte",1113.78,3],["s","2026-09-13","Projeto 1 – fase 2","Deslocamento e transporte",1225,3],["s","2026-09-17","Projeto 1 – fase 2","Deslocamento e transporte",52.1,3],["s","2026-09-23","Projeto 1 – fase 2","Deslocamento e transporte",1033.86,3],["s","2026-09-28","Projeto 1 – fase 2","Deslocamento e transporte",1400,3],["s","2026-09-28","Projeto 1 – fase 2","Deslocamento e transporte",1400,3],["s","2026-09-13","Projeto 1 – fase 1","Deslocamento e transporte",0,1],["s","2026-09-15","Projeto 1 – fase 1","Deslocamento e transporte",0,1],["s","2026-09-17","Projeto 1 – fase 1","Deslocamento e transporte",0,1],["s","2026-09-29","Projeto 1 – fase 1","Deslocamento e transporte",0,1],["s","2026-09-30","Projeto 1 – fase 1","Deslocamento e transporte",0,1],["s","2026-10-03","Projeto 1 – fase 2","Deslocamento e transporte",27.93,3],["s","2026-10-19","Projeto 1 – fase 2","Deslocamento e transporte",318.4,3],["s","2026-10-19","Projeto 1 – fase 2","Deslocamento e transporte",290.72,3],["s","2026-10-19","Projeto 1 – fase 2","Deslocamento e transporte",1750,3],["s","2026-10-19","Projeto 1 – fase 2","Deslocamento e transporte",1750,3],["s","2026-10-19","Projeto 1 – fase 2","Deslocamento e transporte",28.3,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",34.31,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",16.7,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",2.41,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",3837,3],["s","2026-10-23","Projeto 1 – fase 2","Deslocamento e transporte",9.28,3],["s","2026-10-23","Projeto 1 – fase 2","Deslocamento e transporte",7.68,3],["s","2026-10-24","Projeto 1 – fase 2","Deslocamento e transporte",32.84,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",14.48,3],["s","2026-10-20","Projeto 1 – fase 2","Deslocamento e transporte",9.09,3],["s","2026-11-16","Projeto 1 – fase 2","Deslocamento e transporte",1040,3],["s","2026-11-23","Projeto 1 – fase 2","Deslocamento e transporte",350,3],["s","2026-11-23","Projeto 1 – fase 2","Deslocamento e transporte",350,3],["s","2026-11-23","Projeto 1 – fase 2","Deslocamento e transporte",350,3],["s","2026-11-23","Projeto 1 – fase 2","Deslocamento e transporte",1400,3],["s","2026-08-27","NUCAs em Rede (PI)","Deslocamento e transporte",290.4,3],["s","2026-08-28","NUCAs em Rede (PI)","Deslocamento e transporte",290.72,3],["s","2026-08-30","NUCAs em Rede (PI)","Deslocamento e transporte",35.99,3],["s","2026-08-30","NUCAs em Rede (PI)","Deslocamento e transporte",17.28,3],["s","2026-08-31","NUCAs em Rede (PI)","Deslocamento e transporte",11.45,3],["s","2026-08-31","NUCAs em Rede (PI)","Deslocamento e transporte",1.05,3],["s","2026-08-31","NUCAs em Rede (PI)","Deslocamento e transporte",16.1,3],["s","2026-08-31","NUCAs em Rede (PI)","Deslocamento e transporte",13.95,3],["s","2026-09-01","NUCAs em Rede (PI)","Deslocamento e transporte",19.3,3],["s","2026-09-01","NUCAs em Rede (PI)","Deslocamento e transporte",18.47,3],["s","2026-05-13","Retratos das Enchentes","Alimentação",248.9,2],["s","2026-05-14","Retratos das Enchentes","Deslocamento e transporte",27.97,2],["s","2026-05-14","Retratos das Enchentes","Deslocamento e transporte",12.1,2],["s","2026-05-17","Retratos das Enchentes","Evento",3500,2],["s","2026-05-17","Retratos das Enchentes","Evento",159.19,2],["s","2026-05-17","Retratos das Enchentes","Evento",500,2],["s","2026-05-17","Retratos das Enchentes","Evento",2000,2],["s","2026-05-18","Retratos das Enchentes","Evento",1080,2],["s","2026-05-15","Retratos das Enchentes","Evento",500,2],["s","2026-05-15","Retratos das Enchentes","Evento",247.52,2],["s","2026-05-15","Retratos das Enchentes","Evento",1400,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",900,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",900,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",1000,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",900,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",1800,2],["s","2026-11-23","Retratos das Enchentes","Recursos humanos",2000,2],["s","2026-06-10","Retratos das Enchentes","Recursos humanos",200,2],["s","2026-06-10","Retratos das Enchentes","Recursos humanos",200,2],["s","2026-06-11","Retratos das Enchentes","Recursos humanos",200,2],["s","2026-06-11","Retratos das Enchentes","Recursos humanos",200,2],["s","2026-06-17","Retratos das Enchentes","Recursos humanos",1200,2],["s","2026-06-17","Retratos das Enchentes","Recursos humanos",1500,2],["s","2026-07-11","Retratos das Enchentes","Recursos humanos",350,2],["s","2026-07-11","Retratos das Enchentes","Recursos humanos",700,2],["s","2026-07-11","Retratos das Enchentes","Recursos humanos",700,2],["s","2026-07-11","Retratos das Enchentes","Recursos humanos",700,2],["s","2026-07-12","Retratos das Enchentes","Recursos humanos",350,2],["s","2026-11-20","Festival 20/11","Evento",73,1],["s","2026-12-19","UNICEF direto","Material",115,3],["s","2026-12-20","UNICEF direto","Alimentação",137.99,3],["s","2026-12-20","UNICEF direto","Evento",480,3],["s","2026-09-29","NUCAs em Rede (PI)","Material",247,3],["s","2026-10-16","NUCAs em Rede (PI)","Material",996,3],["s","2026-11-06","Projeto 1 – fase 1","Recursos humanos",2000,1],["s","2026-11-06","Projeto 1 – fase 1","Recursos humanos",2000,1],["s","2026-12-22","Retratos das Enchentes","Evento",56.94,2],["s","2026-12-16","UNICEF direto","Evento",480,3],["s","2026-12-16","UNICEF direto","Material",154.5,3],["s","2026-12-20","UNICEF direto","Alimentação",145,3],["s","2026-11-23","Projeto 1 – fase 1","Hospedagem",571.9,1],["s","2026-08-25","Retratos das Enchentes","Deslocamento e transporte",342.77,2],["s","2026-08-26","Retratos das Enchentes","Deslocamento e transporte",306.06,2],["s","2026-11-23","Projeto 1 – fase 1","Alimentação",39.99,1],["s","2026-07-04","Retratos das Enchentes","Alimentação",57,2],["s","2026-07-12","Retratos das Enchentes","Alimentação",45.35,2],["s","2026-07-20","Retratos das Enchentes","Alimentação",61.54,2],["s","2026-08-01","Retratos das Enchentes","Alimentação",120,2],["s","2026-11-29","Projeto 1 – fase 1","Alimentação",300,1],["s","2026-10-12","Projeto 1 – fase 1","Material",24.99,1],["s","2026-08-15","Projeto 1 – fase 1","Alimentação",141,1],["s","2026-08-12","Projeto 1 – fase 1","Deslocamento e transporte",100,1],["s","2026-08-14","Caixa do Coletivo","Alimentação",150,1],["s","2026-12-17","Projeto 1 – fase 1","Alimentação",66.18,1],["s","2026-07-01","Projeto 1 – fase 1","Deslocamento e transporte",319.4,1],["s","2026-08-22","Projeto 1 – fase 1","Alimentação",71,1],["s","2026-08-30","NUCAs em Rede (PI)","Material",85.5,3],["s","2026-11-14","Projeto 1 – fase 1","Alimentação",106.03,1],["s","2026-09-02","Projeto 1 – fase 1","Deslocamento e transporte",112.75,1],["s","2026-12-24","NUCAs em Rede (PI)","Recursos humanos",2400,3],["s","2026-12-24","NUCAs em Rede (PI)","Recursos humanos",2400,3],["s","2026-12-24","NUCAs em Rede (PI)","Transferência entre contas",200,3],["s","2026-11-24","Caixa do Coletivo","Evento",400,1],["s","2026-08-09","Caixa do Coletivo","Evento",390,1],["s","2026-11-29","Projeto 1 – fase 1","Alimentação",150.63,1],["s","2026-11-12","Projeto 1 – fase 1","Deslocamento e transporte",50,1],["s","2026-08-19","Projeto 1 – fase 1","Material",13.5,1],["s","2026-08-30","Projeto 1 – fase 1","Alimentação",0,1],["s","2026-06-30","Projeto 1 – fase 1","Deslocamento e transporte",34,1],["s","2026-06-30","Projeto 1 – fase 1","Deslocamento e transporte",297.53,1],["s","2026-05-21","Projeto 1 – fase 1","Deslocamento e transporte",106.06,1],["s","2026-08-25","Projeto 1 – fase 1","Deslocamento e transporte",63.51,1],["s","2026-09-10","Projeto 1 – fase 1","Administrativo",148,1],["s","2026-09-09","Projeto 1 – fase 1","Administrativo",63,1],["s","2026-10-16","Projeto 1 – fase 1","Deslocamento e transporte",61.92,1],["s","2026-12-09","Projeto 1 – fase 1","Deslocamento e transporte",38.85,1],["s","2026-05-13","Retratos das Enchentes","Deslocamento e transporte",44.92,2],["s","2026-05-16","Retratos das Enchentes","Alimentação",34.99,2],["s","2026-05-17","Retratos das Enchentes","Evento",13.38,2],["s","2026-09-26","Retratos das Enchentes","Alimentação",72.02,2],["s","2026-11-19","Festival 20/11","Evento",146.23,1],["s","2026-11-23","Caixa do Coletivo","Administrativo",29.7,1],["s","2026-12-09","Caixa do Coletivo","Administrativo",121.06,1],["s","2026-12-09","Caixa do Coletivo","Alimentação",135,1],["s","2026-12-09","Caixa do Coletivo","Deslocamento e transporte",50.97,1],["s","2026-12-22","Caixa do Coletivo","Alimentação",186.8,1],["s","2026-12-18","Caixa do Coletivo","Alimentação",150,1],["s","2026-12-20","Caixa do Coletivo","Alimentação",35,1]]</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const BASE=JSON.parse($('base').textContent).map((r,i)=>({id:'b'+i,t:r[0],d:r[1],a:r[2],c:r[3],v:r[4],k:r[5],base:1}));
+const KINFO={1:'Fase 1 do Projeto 1, caixa do Coletivo e festival',2:'Retratos das Enchentes',3:'Fase 2 do Projeto 1, NUCAs em Rede (PI) e UNICEF direto'};
+const EXT={1:[983.74,'24/12/2026'],2:[7663.12,'27/12/2026'],3:[6263.03,'22/12/2026']};
+const AK={};BASE.forEach(r=>AK[r.a]=r.k);
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+let extra=[],mats=[],horas=[],db=null,uid=null,tipo='e';
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const hrs=h=>(Math.round(h*100)/100).toLocaleString('pt-BR')+' h';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'sem data';
+const hoje=new Date();
+const ws=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-((hoje.getDay()+6)%7));
+const we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
+const WS=iso(ws),WE=iso(we),naSemana=d=>d&&d>=WS&&d<=WE;
+const semLabel='Semana de '+br(WS).slice(0,5)+' a '+br(WE).slice(0,5);
+const all=()=>BASE.concat(extra);
+const sum=(l,t)=>l.filter(r=>!t||r.t===t).reduce((a,r)=>a+r.v,0);
+const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'pt-BR'));
+const uid8=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fig=(v,l,c)=>`<div class="fig"><b class="${c||''}">${esc(v)}</b><span>${esc(l)}</span></div>`;
+function bars(items,cls){
+  const max=Math.max(...items.map(x=>Math.abs(x[1])),1);
+  return items.length?items.map(([n,v,c])=>`<div class="bar"><span>${esc(n)}</span><i class="${c||cls||''}" style="width:${Math.max(2,Math.abs(v)/max*100)}%"></i><span>${esc(brl(v))}</span></div>`).join(''):'<p class="mute">Nada para mostrar.</p>';
+}
+function porCat(l){const m={};l.forEach(r=>{const k=r.t+'|'+r.c;m[k]=(m[k]||0)+r.v});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k.split('|')[1],v,k[0]==='e'?'e':''])}
+function linhas(l,del){
+  return '<thead><tr><th>Data</th><th>Tipo</th><th>Área</th><th>Categoria</th><th>Conta</th><th class="n">Valor</th>'+(del?'<th></th>':'')+'</tr></thead><tbody>'+
+  l.map(r=>`<tr><td>${br(r.d)}</td><td class="${r.t}">${r.t==='e'?'Entrada':'Saída'}</td><td>${esc(r.a)}</td><td>${esc(r.c)}</td><td>Conta ${esc(r.k)}</td><td class="n ${r.t}">${r.t==='s'?'−':''}${esc(brl(r.v))}</td>${del?`<td><button class="del" data-del="${esc(r.id)}">Excluir</button></td>`:''}</tr>`).join('')+'</tbody>';
+}
+const ord=l=>l.slice().sort((a,b)=>(b.d||'0').localeCompare(a.d||'0'));
+
+function inicio(){
+  const L=all(),ext=EXT[1][0]+EXT[2][0]+EXT[3][0];
+  $('anoFig').innerHTML=fig(brl(sum(L,'e')),'entrou','e')+fig(brl(sum(L,'s')),'saiu','s')+fig(brl(sum(L,'e')-sum(L,'s')),'saldo pelos registros')+fig(brl(ext),'saldo nos extratos de dezembro');
+  $('iniMes').innerHTML=mensal(L);
+  $('iniCat').innerHTML=bars(porCat(L.filter(r=>r.t==='s')));
+}
+function mensal(F){
+  const m={};F.forEach(r=>{const k=r.d?r.d.slice(0,7):'~';(m[k]=m[k]||{e:0,s:0})[r.t]+=r.v});
+  const ks=Object.keys(m).sort(),max=Math.max(1,...ks.map(k=>Math.max(m[k].e,m[k].s)));
+  return ks.map(k=>`<div class="mrow"><span>${k==='~'?'sem data':MES[+k.slice(5,7)-1]+(k.slice(0,4)!=='2026'?'/'+k.slice(2,4):'')}</span><div><i style="width:${m[k].e/max*100}%;background:var(--tqd)"></i><i style="width:${m[k].s/max*100}%;background:var(--or)"></i><span class="mute">${m[k].e?'+'+esc(brl(m[k].e))+' ':''}${m[k].s?'−'+esc(brl(m[k].s)):''}</span></div></div>`).join('')+(m['~']?'<p class="mute">Sem data: totais por categoria da fase 1 e entradas da fase 2 registradas sem dia.</p>':'');
+}
+
+function opts(el,list,first,keep){const v=el.value;el.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+list.map(x=>`<option>${esc(x)}</option>`).join('');if(keep&&[...el.options].some(o=>o.value===v))el.value=v}
+function formOpts(){
+  const L=all();
+  opts($('fA'),uniq(L.map(r=>r.a)),null,true);
+  opts($('fC'),uniq(L.filter(r=>r.t===tipo).map(r=>r.c)),null,true);
+}
+function lancar(){
+  formOpts();
+  $('novos').innerHTML=extra.length?linhas(ord(extra),true):'<tbody><tr><td class="mute">Ainda não há lançamentos novos.</td></tr></tbody>';
+}
+
+function filtro(){const t=$('mT').value,a=$('mA').value,c=$('mC').value,k=$('mK').value;return all().filter(r=>(!t||r.t===t)&&(!a||r.a===a)&&(!c||r.c===c)&&(!k||String(r.k)===k))}
+function mov(){
+  const L=all();
+  opts($('mA'),uniq(L.map(r=>r.a)),'Todas as áreas',true);
+  opts($('mC'),uniq(L.map(r=>r.c)),'Todas as categorias',true);
+  const F=filtro();
+  $('mFig').innerHTML=fig(brl(sum(F,'e')),'entrou','e')+fig(brl(sum(F,'s')),'saiu','s')+fig(brl(sum(F,'e')-sum(F,'s')),'diferença')+fig(String(F.length),'movimentações');
+  $('mMes').innerHTML=mensal(F);
+  $('mCat').innerHTML=bars(porCat(F));
+  $('mTab').innerHTML=linhas(ord(F));
+}
+
+function areas(){
+  const L=all(),as=uniq(L.map(r=>r.a));
+  $('aTab').innerHTML='<thead><tr><th>Área</th><th class="n">Entrou</th><th class="n">Saiu</th><th class="n">Saldo</th></tr></thead><tbody>'+as.map(a=>{const l=L.filter(r=>r.a===a),s=sum(l,'e')-sum(l,'s');return `<tr><td>${esc(a)}</td><td class="n">${esc(brl(sum(l,'e')))}</td><td class="n">${esc(brl(sum(l,'s')))}</td><td class="n">${esc(brl(s))}</td></tr>`}).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${esc(brl(sum(L,'e')))}</b></td><td class="n"><b>${esc(brl(sum(L,'s')))}</b></td><td class="n"><b>${esc(brl(sum(L,'e')-sum(L,'s')))}</b></td></tr></tbody>`;
+  opts($('aSel'),as,null,true);
+  const a=$('aSel').value,l=L.filter(r=>r.a===a);
+  $('aFig').innerHTML=fig(brl(sum(l,'e')),'recebido','e')+fig(brl(sum(l,'s')),'usado','s')+fig(brl(sum(l,'e')-sum(l,'s')),'saldo')+fig('Conta '+(AK[a]||l[0]?.k||'–'),'onde fica');
+  $('aSai').innerHTML=bars(porCat(l.filter(r=>r.t==='s')));
+  $('aEnt').innerHTML=bars(porCat(l.filter(r=>r.t==='e')));
+}
+
+function contas(){
+  const L=all();let tot=0;
+  $('kFig').innerHTML=[1,2,3].map(k=>{const l=L.filter(r=>r.k===k),s=sum(l,'e')-sum(l,'s');tot+=s;return `<div class="fig"><span>Conta ${k}</span><b>${esc(brl(s))}</b><span>pelos registros · ${esc(brl(EXT[k][0]))} no extrato de ${EXT[k][1]}</span><p class="mute" style="margin:6px 0 0">${esc(KINFO[k])}</p></div>`}).join('');
+  const ext=EXT[1][0]+EXT[2][0]+EXT[3][0];
+  $('kNota').textContent=`Registros: ${brl(tot)}. Extratos: ${brl(ext)}. Os extratos são de dezembro e não mudam com lançamentos novos. Em 27/12, a diferença de R$ 297,49 já estava identificada e aguardava um extrato de maio a setembro.`;
+  $('kCat').innerHTML=[1,2,3].map(k=>`<div><h3>Saídas da conta ${k}</h3><div class="bars">${bars(porCat(L.filter(r=>r.k===k&&r.t==='s')))}</div></div>`).join('');
+}
+
+function progresso(){
+  return mats.map(m=>{const h=horas.filter(x=>x.m===m.id&&naSemana(x.d)).reduce((a,x)=>a+x.h,0),p=Math.min(100,h/m.meta*100);return `<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${esc(m.nome)}</span><span>${esc(hrs(h))} de ${esc(hrs(m.meta))}</span></div><div class="prog" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(m.nome)}"><i style="width:${p}%"></i></div></div>`}).join('');
+}
+function estudos(){
+  $('eSemTit').textContent=semLabel;
+  opts($('hM'),[],null);$('hM').innerHTML=mats.map(m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('');
+  $('eProg').innerHTML=progresso()||'<p class="mute">Cadastre uma matéria para acompanhar a meta.</p>';
+  const w=horas.filter(x=>naSemana(x.d)).sort((a,b)=>b.d.localeCompare(a.d)),nm=id=>(mats.find(m=>m.id===id)||{}).nome||'Matéria removida';
+  $('eTab').innerHTML=w.length?'<thead><tr><th>Data</th><th>Matéria</th><th class="n">Horas</th><th></th></tr></thead><tbody>'+w.map(x=>`<tr><td>${br(x.d)}</td><td>${esc(nm(x.m))}</td><td class="n">${esc(hrs(x.h))}</td><td><button class="del" data-hdel="${esc(x.id)}">Excluir</button></td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="mute">Nenhuma hora registrada nesta semana.</td></tr></tbody>';
+  $('eAviso').textContent=uid?'Suas matérias e horas ficam guardadas só para você.':'Suas matérias e horas ficam guardadas só neste navegador.';
+}
+
+function render(){inicio();lancar();mov();areas();contas();estudos()}
+
+const V=['inicio','lancar','movimentacoes','areas','contas','estudos'];
+function show(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';document.querySelectorAll('section[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.querySelectorAll('#tabs a').forEach(x=>{if(x.getAttribute('href')==='#'+v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+addEventListener('hashchange',show);
+
+function setTipo(t){tipo=t;$('tE').setAttribute('aria-pressed',t==='e');$('tS').setAttribute('aria-pressed',t==='s');formOpts()}
+$('tE').addEventListener('click',()=>setTipo('e'));$('tS').addEventListener('click',()=>setTipo('s'));
+$('fA').addEventListener('change',()=>{const k=AK[$('fA').value];if(k)$('fK').value=k});
+$('fD').value=iso(hoje);$('hD').value=iso(hoje);
+['mT','mA','mC','mK'].forEach(i=>$(i).addEventListener('change',mov));
+$('aSel').addEventListener('change',areas);
+
+async function put(path,id,o){if(db){await db.doc(path+'/'+id).set(o)}}
+async function del(path,id){if(db){await db.doc(path+'/'+id).delete()}}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=Math.round(parseFloat($('fV').value)*100)/100;
+  if(!(v>0)){$('fMsg').textContent='Informe um valor maior que zero.';return}
+  const r={t:tipo,d:$('fD').value,a:$('fNA').value.trim()||$('fA').value,c:$('fNC').value.trim()||$('fC').value,v,k:+$('fK').value,criado:Date.now()};
+  const id=uid8();
+  try{
+    if(db)await put('lancamentos',id,r);else{extra.push({id,...r});LS.set('mc-lanc',extra);render()}
+    $('fMsg').textContent='Salvo: '+(tipo==='e'?'entrada':'saída')+' de '+brl(v)+'.';
+    $('fV').value='';$('fNA').value='';$('fNC').value='';
+  }catch(err){$('fMsg').textContent='Não foi possível salvar. Tente de novo.'}
+});
+$('novos').addEventListener('click',async e=>{
+  const id=e.target.dataset?.del;if(!id)return;
+  if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Confirmar';return}
+  try{if(db)await del('lancamentos',id);else{extra=extra.filter(r=>r.id!==id);LS.set('mc-lanc',extra);render()}}catch(err){$('fMsg').textContent='Não foi possível excluir.'}
+});
+const mPath=()=>'data/users/'+uid,hPath=()=>'data/users/'+uid+'/lists/horas';
+$('fm').addEventListener('submit',async e=>{
+  e.preventDefault();const o={nome:$('mNome').value.trim(),meta:+$('mMeta').value};if(!o.nome||!(o.meta>0))return;const id=uid8();
+  try{if(db&&uid)await put(mPath(),id,o);else{mats.push({id,...o});LS.set('mc-mats',mats);render()}$('mNome').value='';$('mMeta').value=''}catch(err){$('hMsg').textContent='Não foi possível salvar a matéria.'}
+});
+$('fh').addEventListener('submit',async e=>{
+  e.preventDefault();const o={m:$('hM').value,d:$('hD').value,h:+$('hH').value};if(!o.m||!(o.h>0)){$('hMsg').textContent='Escolha a matéria e as horas.';return}const id=uid8();
+  try{if(db&&uid)await put(hPath(),id,o);else{horas.push({id,...o});LS.set('mc-horas',horas);render()}$('hH').value='';$('hMsg').textContent='Registrado.'}catch(err){$('hMsg').textContent='Não foi possível registrar.'}
+});
+$('eTab').addEventListener('click',async e=>{
+  const id=e.target.dataset?.hdel;if(!id)return;
+  try{if(db&&uid)await del(hPath(),id);else{horas=horas.filter(x=>x.id!==id);LS.set('mc-horas',horas);render()}}catch(err){}
+});
+
+function local(msg){extra=LS.get('mc-lanc');mats=LS.get('mc-mats');horas=LS.get('mc-horas');$('stat').textContent=msg;render()}
+show();render();
+(async()=>{
+  if(!window.claude?.use){local('Modo local: os lançamentos novos ficam só neste navegador.');return}
+  const timer=setTimeout(()=>{if(!db)local('Sem conexão com o armazenamento compartilhado: lançamentos novos ficam só neste navegador.')},10000);
+  db=await claude.use('db');
+  const user=await claude.use('user');
+  clearTimeout(timer);
+  if(!db){local('Modo local: os lançamentos novos ficam só neste navegador.');return}
+  $('stat').textContent='Os lançamentos novos ficam salvos e aparecem para todas as pessoas com acesso a esta página.';
+  db.collection('lancamentos').onSnapshot(s=>{extra=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{$('stat').textContent='Não foi possível carregar os lançamentos compartilhados.'});
+  try{uid=user?await user.id():null}catch(e){uid=null}
+  if(uid){
+    db.collection(mPath()).onSnapshot(s=>{mats=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{});
+    db.collection(hPath()).onSnapshot(s=>{horas=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{});
+  }else{mats=LS.get('mc-mats');horas=LS.get('mc-horas');render()}
+})();
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
